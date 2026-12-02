@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Body Parts & Action Instructions - Media Belajar Bahasa Inggris SD</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #f59e0b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --bg: #f0f9ff;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(90deg, #1d4ed8, #2563eb, #0284c7);
+      color: white;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: clamp(1.4rem, 3vw, 2.1rem);
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.98rem;
+      opacity: 0.95;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      background: white;
+      padding: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .tab-btn {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.92rem;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.3);
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .banner-info {
+      background: white;
+      border-left: 6px solid var(--secondary);
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .banner-info h2 {
+      margin: 0 0 4px;
+      color: var(--primary-dark);
+      font-size: 1.25rem;
+    }
+
+    .banner-info p {
+      margin: 0;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .flashcard {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      border: 3px solid transparent;
+      transition: transform 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .flashcard:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .illus-box {
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 165px;
+    }
+
+    .en-phrase {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 6px 0 2px;
+    }
+
+    .id-phrase {
+      font-size: 1.02rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .btn-speak {
+      background: #eff6ff;
+      color: var(--primary);
+      border: 1.5px solid #bfdbfe;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-speak:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Simon Says Box */
+    .simon-box {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+    }
+
+    .simon-display {
+      background: #fefce8;
+      border: 3px dashed #f59e0b;
+      border-radius: 16px;
+      padding: 24px 16px;
+      margin: 18px 0;
+    }
+
+    .simon-badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+
+    .badge-do {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-dont {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .simon-command {
+      font-size: clamp(1.5rem, 3.5vw, 2.3rem);
+      font-weight: 900;
+      color: #0f172a;
+      margin: 6px 0;
+    }
+
+    .simon-trans {
+      font-size: 1.1rem;
+      color: #475569;
+    }
+
+    .btn-main {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    .btn-main:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-amber {
+      background: var(--secondary);
+      color: #1e293b;
+    }
+
+    .btn-amber:hover {
+      background: #d97706;
+      color: white;
+    }
+
+    /* Pair Builder */
+    .pair-builder {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+
+    .builder-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    select, input[type="text"] {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 2px solid #cbd5e1;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .result-banner {
+      margin-top: 14px;
+      padding: 14px;
+      background: #ecfdf5;
+      border: 2px solid #6ee7b7;
+      border-radius: 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #065f46;
+    }
+
+    /* LKPD & I Love My Body */
+    .card-panel {
+      background: white;
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+    }
+
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 18px;
+    }
+
+    .chip {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .chip.body {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .lkpd-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 10px;
+      background: #f8fafc;
+      border-radius: 10px;
+    }
+
+    .example-speech {
+      background: #eff6ff;
+      border-left: 5px solid var(--primary);
+      padding: 16px;
+      border-radius: 10px;
+      line-height: 1.7;
+    }
+
+    /* Reflection Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+    }
+
+    th, td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    th {
+      background: var(--primary);
+      color: white;
+    }
+
+    td.center, th.center {
+      text-align: center;
+    }
+
+    input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+
+    @media print {
+      .nav-tabs, .btn-speak, .btn-main {
+        display: none !important;
+      }
+      .section {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🎨 Body Parts & Action Instructions</h1>
+  <p>Media Belajar Interaktif Bahasa Inggris SD • Materi Kalimat Instruksi Bagian Tubuh</p>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="openTab('tab1', this)">1. Read & Act Out (Peraga)</button>
+  <button class="tab-btn" onclick="openTab('tab2', this)">2. Simon Says & Write Together</button>
+  <button class="tab-btn" onclick="openTab('tab3', this)">3. Now You Try (LKPD & Gambar)</button>
+  <button class="tab-btn" onclick="openTab('tab4', this)">4. Refleksi (I Can...)</button>
+</nav>
+
+<div class="container">
+
+  <!-- TAB 1: MEMAHAMI - READ AND ACT OUT -->
+  <div id="tab1" class="section active">
+    <div class="banner-info">
+      <h2>Tahap 1: Memahami — Read and Act Out (10 Menit)</h2>
+      <p>
+        <strong>Petunjuk Guru:</strong> Klik kartu gambar di bawah ini untuk mendengarkan pengucapan bahasa Inggrisnya, lalu minta siswa menirukan gerakan bersama-sama!<br>
+        <em>(Click each card to listen and act out the movement together!)</em>
+      </p>
+    </div>
+
+    <div class="grid-cards" id="flashcard-grid"></div>
+  </div>
+
+  <!-- TAB 2: SIMON SAYS & WRITE TOGETHER -->
+  <div id="tab2" class="section">
+    <div class="banner-info">
+      <h2>Tahap 1B: Simon Says and Write Together</h2>
+      <p>
+        <strong>Aturan Main:</strong> Jika diawali <strong>"Simon says..."</strong>, murid melakukan gerakan. Jika <strong>TANPA "Simon says"</strong>, murid diam seperti patung!
+      </p>
+    </div>
+
+    <div class="simon-box">
+      <button class="btn-main btn-amber" onclick="nextSimon()">🎲 Acak Instruksi Baru (Next Command)</button>
+      <button class="btn-main" onclick="speakSimon()">🔊 Dengarkan Suara (Listen)</button>
+
+      <div class="simon-display">
+        <div id="simon-badge" class="simon-badge badge-do">✅ LAKUKAN GERAKAN (DO IT!)</div>
+        <div id="simon-en" class="simon-command">Simon says, touch your nose!</div>
+        <div id="simon-id" class="simon-trans">Artinya: Simon berkata, sentuh hidungmu!</div>
+      </div>
+    </div>
+
+    <div class="pair-builder">
+      <h3>✍️ Write Together (Latihan Menyusun Instruksi Berpasangan)</h3>
+      <p>Pilih kata kerja (<em>Action Verb</em>) dan bagian tubuh (<em>Body Part</em>) untuk membuat kalimat instruksi:</p>
+      <div class="builder-row">
+        <select id="verb-select" onchange="updateSentence()">
+          <option value="Touch|Sentuh">Touch (Sentuh)</option>
+          <option value="Raise|Angkat">Raise (Angkat)</option>
+          <option value="Open|Buka">Open (Buka)</option>
+          <option value="Close|Tutup">Close (Tutup)</option>
+          <option value="Clap|Tepukkan">Clap (Tepukkan)</option>
+          <option value="Stamp|Hentakkan">Stamp (Hentakkan)</option>
+        </select>
+        <strong>your</strong>
+        <select id="body-select" onchange="updateSentence()">
+          <option value="nose|hidungmu">nose (hidung)</option>
+          <option value="hands|tanganmu">hands (tangan)</option>
+          <option value="mouth|mulutmu">mouth (mulut)</option>
+          <option value="eyes|matamu">eyes (mata)</option>
+          <option value="feet|kakimu">feet (kaki)</option>
+          <option value="head|kepalamu">head (kepala)</option>
+          <option value="ears|telingamu">ears (telinga)</option>
+        </select>
+        <button class="btn-main" onclick="speakBuilt()">🔊 Ucapkan</button>
+      </div>
+      <div id="built-result" class="result-banner">
+        Hasil Kalimat: "Touch your nose." — Artinya: "Sentuh hidungmu."
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: MENGAPLIKASIKAN - NOW YOU TRY -->
+  <div id="tab3" class="section">
+    <div class="banner-info">
+      <h2>Tahap 2: Mengaplikasikan — Now You Try (40 Menit)</h2>
+      <p>Kegiatan A: Menulis 5 instruksi di LKPD (20 menit) &bull; Kegiatan B: Menggambar & Presentasi "I Love My Body" (20 menit).</p>
+    </div>
+
+    <div class="card-panel">
+      <h3>📝 A. LKPD: Do It! Challenge (Write Five Instructions)</h3>
+      <p>Gunakan <strong>Word Bank</strong> di bawah ini dengan pola kalimat: <code>_______ your _______.</code></p>
+      <div class="word-bank">
+        <span class="chip">Touch (Sentuh)</span>
+        <span class="chip">Raise (Angkat)</span>
+        <span class="chip">Open (Buka)</span>
+        <span class="chip">Close (Tutup)</span>
+        <span class="chip">Clap (Tepukkan)</span>
+        <span class="chip">Stamp (Hentakkan)</span>
+        <span class="chip body">nose (hidung)</span>
+        <span class="chip body">hands (tangan)</span>
+        <span class="chip body">mouth (mulut)</span>
+        <span class="chip body">eyes (mata)</span>
+        <span class="chip body">feet (kaki)</span>
+        <span class="chip body">ears (telinga)</span>
+      </div>
+
+      <div id="lkpd-list"></div>
+      <button class="btn-main" onclick="window.print()">🖨️ Cetak / Simpan LKPD (PDF)</button>
+    </div>
+
+    <div class="card-panel">
+      <h3>🧑‍🎨 B. Proyek: I Love My Body (Menggambar & Presentasi 4–5 Kalimat)</h3>
+      <p>1. Gambarlah dirimu sendiri pada buku gambar/kertas.<br>
+         2. Tunjukkan gambarmu di depan kelas dan ucapkan 4–5 kalimat berikut (klik tombol suara untuk contoh pelafalan):</p>
+
+      <div class="example-speech">
+        <strong>Contoh Teks Presentasi (Example):</strong><br>
+        1. "Hello friends, this is me!" <em>(Halo teman-teman, ini aku!)</em><br>
+        2. "I have two eyes to see." <em>(Aku punya dua mata untuk melihat.)</em><br>
+        3. "I have one nose to smell." <em>(Aku punya satu hidung untuk mencium.)</em><br>
+        4. "I have two hands. Clap your hands!" <em>(Aku punya dua tangan. Tepukkan tanganmu!)</em><br>
+        5. "I love my body!" <em>(Aku sayang tubuhku!)</em><br><br>
+        <button class="btn-main" onclick="speakText('Hello friends, this is me! I have two eyes to see. I have one nose to smell. I have two hands. Clap your hands! I love my body!')">
+          🔊 Dengarkan Contoh Presentasi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: MEREFLEKSIKAN -->
+  <div id="tab4" class="section">
+    <div class="banner-info">
+      <h2>Tahap 3: Merefleksikan — Think About Your Learning (10 Menit)</h2>
+      <p>
+        <strong>Keterangan Pilihan:</strong><br>
+        🌟 <strong>I can do it</strong> = Aku bisa &nbsp;|&nbsp;
+        🤝 <strong>I need help</strong> = Aku butuh bantuan &nbsp;|&nbsp;
+        🔄 <strong>Let me try again</strong> = Biarkan aku mencoba lagi
+      </p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Pernyataan (I can give and respond to...)</th>
+          <th class="center">🌟 I can do it<br><small>(Aku bisa)</small></th>
+          <th class="center">🤝 I need help<br><small>(Butuh bantuan)</small></th>
+          <th class="center">🔄 Let me try again<br><small>(Coba lagi)</small></th>
+        </tr>
+      </thead>
+      <tbody id="reflection-body"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+  const cardsData = [
+    {
+      en: "Touch your nose!",
+      id: "Sentuh hidungmu!",
+      svg: `<svg viewBox="0 0 140 140" width="135" height="135">
+        <circle cx="70" cy="70" r="52" fill="#fde68a" stroke="#f59e0b" stroke-width="3"/>
+        <path d="M22 65 Q30 20 70 20 Q110 20 118 65 Q100 42 70 42 Q40 42 22 65 Z" fill="#1e293b"/>
+        <circle cx="52" cy="64" r="5" fill="#1e293b"/>
+        <circle cx="88" cy="64" r="5" fill="#1e293b"/>
+        <circle cx="70" cy="78" r="6" fill="#f97316"/>
+        <path d="M54 96 Q70 108 86 96" stroke="#1e293b" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M108 118 L78 82" stroke="#fbbf24" stroke-width="11" stroke-linecap="round"/>
+        <circle cx="77" cy="80" r="7" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+      </svg>`
+    },
+    {
+      en: "Raise your hands!",
+      id: "Angkat tanganmu!",
+      svg: `<svg viewBox="0 0 140 140" width="135" height="135">
+        <line x1="48" y1="78" x2="26" y2="28" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/>
+        <line x1="92" y1="78" x2="114" y2="28" stroke="#f59e0b" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="25" cy="24" r="8" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+        <circle cx="115" cy="24" r="8" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+        <rect x="46" y="72" width="48" height="48" rx="14" fill="#3b82f6"/>
+        <circle cx="70" cy="52" r="24" fill="#fde68a" stroke="#f59e0b" stroke-width="2.5"/>
+        <circle cx="62" cy="48" r="3.5" fill="#1e293b"/>
+        <circle cx="78" cy="48" r="3.5" fill="#1e293b"/>
+        <path d="M61 60 Q70 68 79 60" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      en: "Open your mouth!",
+      id: "Buka mulutmu!",
+      svg: `<svg viewBox="0 0 140 140" width="135" height="135">
+        <circle cx="70" cy="70" r="52" fill="#fde68a" stroke="#f59e0b" stroke-width="3"/>
+        <circle cx="52" cy="58" r="5.5" fill="#1e293b"/>
+        <circle cx="88" cy="58" r="5.5" fill="#1e293b"/>
+        <ellipse cx="70" cy="88" rx="16" ry="20" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/>
+        <path d="M58 96 Q70 88 82 96" fill="#fda4af"/>
+      </svg>`
+    },
+    {
+      en: "Close your eyes!",
+      id: "Tutup matamu!",
+      svg: `<svg viewBox="0 0 140 140" width="135" height="135">
+        <circle cx="70" cy="70" r="52" fill="#fde68a" stroke="#f59e0b" stroke-width="3"/>
+        <path d="M42 62 Q52 70 62 62" stroke="#1e293b" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M78 62 Q88 70 98 62" stroke="#1e293b" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M54 92 Q70 104 86 92" stroke="#1e293b" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      en: "Clap your hands!",
+      id: "Tepukkan tanganmu!",
+      svg: `<svg viewBox="0 0 140 140" width="135" height="135">
+        <g transform="rotate(-18 55 75)">
+          <rect x="40" y="45" width="24" height="55" rx="12" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
+        </g>
+        <g transform="rotate(18 85 75)">
+          <rect x="76" y="45" width="24" height="55" rx="12" fill="#fcd34d" stroke="#d97706" stroke-width="3"/>
+        </g>
+        <line x1="70" y1="22" x2="70" y2="34" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+        <line x1="46" y1="28" x2="54" y2="38" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+        <line x1="94" y1="28" x2="86" y2="38" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      en: "Stamp your feet!",
+      id: "Hentakkan kakimu!",
+      svg: `<svg viewBox="0 0 140 140" width="135" height="135">
+        <rect x="44" y="25" width="18" height="65" rx="8" fill="#3b82f6"/>
+        <path d="M36 88 H66 V104 H28 Q28 88 36 88 Z" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/>
+        <rect x="78" y="18" width="18" height="60" rx="8" fill="#2563eb"/>
+        <path d="M74 76 H106 V92 H68 Q68 76 74 76 Z" fill="#f59e0b" stroke="#92400e" stroke-width="2.5"/>
+        <line x1="20" y1="114" x2="120" y2="114" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+        <path d="M84 98 L80 107 M94 98 L98 107" stroke="#ef4444" stroke-width="3" stroke-linecap="round"/>
+      </svg>`
+    }
+  ];
+
+  // Render Flashcards
+  const grid = document.getElementById('flashcard-grid');
+  cardsData.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'flashcard';
+    card.onclick = () => speakText(item.en);
+    card.innerHTML = `
+      <div class="illus-box">${item.svg}</div>
+      <div class="en-phrase">${item.en}</div>
+      <div class="id-phrase">${item.id}</div>
+      <button class="btn-speak">🔊 Dengarkan (Listen)</button>
+    `;
+    grid.appendChild(card);
+  });
+
+  // Render LKPD 5 Rows
+  const lkpdList = document.getElementById('lkpd-list');
+  for (let i = 1; i <= 5; i++) {
+    const row = document.createElement('div');
+    row.className = 'lkpd-item';
+    row.innerHTML = `
+      <strong>${i}.</strong>
+      <input type="text" id="lkpd-v-${i}" placeholder="Kata kerja (misal: Touch)" size="18">
+      <strong>your</strong>
+      <input type="text" id="lkpd-b-${i}" placeholder="Bagian tubuh (misal: nose)" size="20">
+      <strong>.</strong>
+      <button class="btn-speak" onclick="speakLKPD(${i})">🔊 Cek Suara</button>
+    `;
+    lkpdList.appendChild(row);
+  }
+
+  // Render Reflection Rows
+  const refItems = [
+    { en: "Touch your ...", id: "Sentuh ... -mu" },
+    { en: "Open your ...", id: "Buka ... -mu" },
+    { en: "Close your ...", id: "Tutup ... -mu" },
+    { en: "Raise your ...", id: "Angkat ... -mu" },
+    { en: "Clap your ...", id: "Tepukkan ... -mu" },
+    { en: "Stamp your ...", id: "Hentakkan ... -mu" }
+  ];
+
+  const refBody = document.getElementById('reflection-body');
+  refItems.forEach((item, idx) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>"${item.en}"</strong><br><small style="color:#64748b">${item.id}</small></td>
+      <td class="center"><input type="radio" name="ref-${idx}"></td>
+      <td class="center"><input type="radio" name="ref-${idx}"></td>
+      <td class="center"><input type="radio" name="ref-${idx}"></td>
+    `;
+    refBody.appendChild(tr);
+  });
+
+  // Navigation Tabs
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Text-to-Speech (English)
+  function speakText(text) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.88;
+      window.speechSynthesis.speak(utter);
+    } else {
+      alert("Browser Anda tidak mendukung fitur suara otomatis.");
+    }
+  }
+
+  // Simon Says Game
+  let currentSimonText = "Simon says, touch your nose!";
+  function nextSimon() {
+    const pick = cardsData[Math.floor(Math.random() * cardsData.length)];
+    const withSimon = Math.random() > 0.35; // 65% pakai Simon says, 35% jebakan
+    const badge = document.getElementById('simon-badge');
+    const enEl = document.getElementById('simon-en');
+    const idEl = document.getElementById('simon-id');
+
+    if (withSimon) {
+      const cleanEn = pick.en.charAt(0).toLowerCase() + pick.en.slice(1);
+      const cleanId = pick.id.charAt(0).toLowerCase() + pick.id.slice(1);
+      currentSimonText = `Simon says, ${cleanEn}`;
+      badge.className = "simon-badge badge-do";
+      badge.textContent = "✅ ADA 'SIMON SAYS' — LAKUKAN GERAKAN!";
+      enEl.textContent = currentSimonText;
+      idEl.textContent = `Artinya: Simon berkata, ${cleanId}`;
+    } else {
+      currentSimonText = pick.en;
+      badge.className = "simon-badge badge-dont";
+      badge.textContent = "🛑 TANPA 'SIMON SAYS' — DIAM SEPERTI PATUNG!";
+      enEl.textContent = currentSimonText;
+      idEl.textContent = `Artinya: ${pick.id} (Jangan bergerak!)`;
+    }
+    speakText(currentSimonText);
+  }
+
+  function speakSimon() {
+    speakText(currentSimonText);
+  }
+
+  // Pair Builder
+  function updateSentence() {
+    const [vEn, vId] = document.getElementById('verb-select').value.split('|');
+    const [bEn, bId] = document.getElementById('body-select').value.split('|');
+    document.getElementById('built-result').textContent =
+      `Hasil Kalimat: "${vEn} your ${bEn}." — Artinya: "${vId} ${bId}."`;
+  }
+
+  function speakBuilt() {
+    const [vEn] = document.getElementById('verb-select').value.split('|');
+    const [bEn] = document.getElementById('body-select').value.split('|');
+    speakText(`${vEn} your ${bEn}!`);
+  }
+
+  function speakLKPD(num) {
+    const v = document.getElementById(`lkpd-v-${num}`).value.trim() || "Touch";
+    const b = document.getElementById(`lkpd-b-${num}`).value.trim() || "your nose";
+    speakText(`${v} your ${b}!`);
+  }
+</script>
+
+</body>
+</html>
