@@ -15,6 +15,7 @@
       --accent: #f59e0b;
       --pink: #ec4899;
       --green: #10b981;
+      --red: #ef4444;
       --shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
     }
 
@@ -151,6 +152,11 @@
 
     .btn-pink {
       background: var(--pink);
+      color: #fff;
+    }
+
+    .btn-green {
+      background: var(--green);
       color: #fff;
     }
 
@@ -312,39 +318,87 @@
       margin: 8px 0;
     }
 
-    .word-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 12px 0 16px;
+    /* LKPD Match Cards */
+    .match-board {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 16px;
     }
 
-    .chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      background: #e0f2fe;
-      color: #0369a1;
+    .match-col h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
     }
 
-    .chip.body {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .lkpd-line {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
+    .match-item {
       background: #f8fafc;
-      padding: 10px 12px;
-      border-radius: 12px;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 12px 14px;
       margin-bottom: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      transition: all 0.18s ease;
     }
 
-    input[type="text"], select {
+    .match-item:hover {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .match-item.active-pick {
+      border-color: var(--pink);
+      background: #fdf2f8;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+    }
+
+    .match-item.matched {
+      border-color: var(--green);
+      background: #dcfce7;
+      color: #14532d;
+      cursor: default;
+    }
+
+    .match-item.wrong-flash {
+      border-color: var(--red);
+      background: #fee2e2;
+    }
+
+    .match-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .match-thumb svg {
+      max-height: 54px;
+      max-width: 54px;
+    }
+
+    .match-status-bar {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: #eff6ff;
+      color: var(--primary-dark);
+      font-weight: 800;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    select {
       padding: 9px 12px;
       border-radius: 10px;
       border: 2px solid #cbd5e1;
@@ -389,7 +443,7 @@
 <nav class="nav">
   <button class="active" onclick="openView('v-cards', this)">🃏 Aplikasi Kartu (12 Gambar)</button>
   <button onclick="openView('v-simon', this)">🎲 Simon Says & Susun Kalimat</button>
-  <button onclick="openView('v-lkpd', this)">✏️ LKPD & I Love My Body</button>
+  <button onclick="openView('v-lkpd', this)">🧩 LKPD Match & I Love My Body</button>
   <button onclick="openView('v-ref', this)">🌟 Refleksi (I Can...)</button>
 </nav>
 
@@ -415,7 +469,7 @@
         <div class="big-illustration" id="spot-art" onclick="speakActiveCard()" style="cursor:pointer;"></div>
         <div class="big-en" id="spot-en">Touch your nose!</div>
         <div class="big-id" id="spot-id">Sentuh hidungmu!</div>
-        <div class="tip-box" id="spot-tip">Gerakan: Sentuh ujung hidung dengan jari telunjuk.</div>
+        <div class="tip-box" id="spot-tip">Gerakan: Sentuh hidung dengan jari.</div>
 
         <div class="card-nav-row">
           <button class="btn btn-soft" onclick="prevCard()">⬅️ Sebelumnya</button>
@@ -477,29 +531,32 @@
     </div>
   </div>
 
-  <!-- VIEW 3: LKPD & I LOVE MY BODY -->
+  <!-- VIEW 3: LKPD MATCH & I LOVE MY BODY -->
   <div id="v-lkpd" class="view">
     <div class="panel">
-      <h2 style="margin:0 0 6px;">📝 Write Five Instructions (LKPD Do It! Challenge)</h2>
-      <p style="margin:0;color:var(--muted)">Tuliskan 5 instruksi berbeda menggunakan pola <code>_______ your _______.</code></p>
-      <div class="word-chips">
-        <span class="chip">Touch (Sentuh)</span>
-        <span class="chip">Raise (Angkat)</span>
-        <span class="chip">Open (Buka)</span>
-        <span class="chip">Close (Tutup)</span>
-        <span class="chip">Clap (Tepukkan)</span>
-        <span class="chip">Stamp (Hentakkan)</span>
-        <span class="chip">Wave (Lambaikan)</span>
-        <span class="chip">Blink (Kedipkan)</span>
-        <span class="chip body">nose (hidung)</span>
-        <span class="chip body">hands (tangan)</span>
-        <span class="chip body">mouth (mulut)</span>
-        <span class="chip body">eyes (mata)</span>
-        <span class="chip body">feet (kaki)</span>
-        <span class="chip body">head (kepala)</span>
-        <span class="chip body">ears (telinga)</span>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <h2 style="margin:0 0 4px;">🧩 LKPD Match: Jodohkan Instruksi &amp; Gambar</h2>
+          <p style="margin:0;color:var(--muted)">Klik <strong>1 kartu instruksi (kiri)</strong> lalu klik <strong>1 gambar/arti pasangannya (kanan)</strong>!</p>
+        </div>
+        <button class="btn btn-amber" onclick="setupMatchGame()">🔄 Acak Paket Match Baru</button>
       </div>
-      <div id="lkpd-box"></div>
+
+      <div class="match-board">
+        <div class="match-col">
+          <h3>1. Instruksi Bahasa Inggris</h3>
+          <div id="match-left"></div>
+        </div>
+        <div class="match-col">
+          <h3>2. Gambar &amp; Arti Pasangannya</h3>
+          <div id="match-right"></div>
+        </div>
+      </div>
+
+      <div class="match-status-bar">
+        <span id="match-feedback">Pasangan cocok: 0 / 5</span>
+        <button class="btn btn-green" onclick="speakSelectedMatch()">🔊 Dengarkan Instruksi Terpilih</button>
+      </div>
     </div>
 
     <div class="panel">
@@ -586,4 +643,371 @@
         <circle cx="60" cy="65" r="6" fill="#0f172a"/>
         <circle cx="100" cy="65" r="6" fill="#0f172a"/>
         <ellipse cx="80" cy="100" rx="19" ry="24" fill="#e11d48" stroke="#881337" stroke-width="3"/>
-        <path d="M66 110 Q8
+        <path d="M66 110 Q80 100 94 110" fill="#fda4af"/>
+      </svg>`
+    },
+    {
+      en: "Close your eyes!",
+      id: "Tutup matamu!",
+      tip: "Gerakan: Pejamkan/tutup kedua mata perlahan.",
+      bg: "#ede9fe",
+      svg: `<svg viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r="56" fill="#fde68a" stroke="#f59e0b" stroke-width="4"/>
+        <path d="M48 72 Q60 82 72 72" stroke="#0f172a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <path d="M88 72 Q100 82 112 72" stroke="#0f172a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <path d="M62 104 Q80 118 98 104" stroke="#0f172a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      en: "Clap your hands!",
+      id: "Tepukkan tanganmu!",
+      tip: "Gerakan: Tepukkan kedua telapak tangan bersama.",
+      bg: "#fef9c3",
+      svg: `<svg viewBox="0 0 160 160">
+        <g transform="rotate(-18 64 88)">
+          <rect x="46" y="52" width="28" height="64" rx="14" fill="#fde68a" stroke="#d97706" stroke-width="3.5"/>
+        </g>
+        <g transform="rotate(18 96 88)">
+          <rect x="86" y="52" width="28" height="64" rx="14" fill="#fcd34d" stroke="#d97706" stroke-width="3.5"/>
+        </g>
+        <line x1="80" y1="22" x2="80" y2="38" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="52" y1="30" x2="62" y2="42" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="108" y1="30" x2="98" y2="42" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      en: "Stamp your feet!",
+      id: "Hentakkan kakimu!",
+      tip: "Gerakan: Hentakkan kaki ke lantai.",
+      bg: "#dcfce7",
+      svg: `<svg viewBox="0 0 160 160">
+        <rect x="52" y="28" width="20" height="72" rx="9" fill="#3b82f6"/>
+        <path d="M42 98 H76 V116 H34 Q34 98 42 98 Z" fill="#ef4444" stroke="#991b1b" stroke-width="3"/>
+        <rect x="88" y="20" width="20" height="66" rx="9" fill="#2563eb"/>
+        <path d="M84 84 H120 V102 H78 Q78 84 84 84 Z" fill="#f59e0b" stroke="#92400e" stroke-width="3"/>
+        <line x1="22" y1="128" x2="138" y2="128" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      en: "Touch your head!",
+      id: "Sentuh kepalamu!",
+      tip: "Gerakan: Letakkan tangan di bagian atas kepala.",
+      bg: "#ffedd5",
+      svg: `<svg viewBox="0 0 160 160">
+        <circle cx="80" cy="86" r="50" fill="#fde68a" stroke="#f59e0b" stroke-width="4"/>
+        <circle cx="62" cy="82" r="5.5" fill="#0f172a"/>
+        <circle cx="98" cy="82" r="5.5" fill="#0f172a"/>
+        <path d="M64 106 Q80 118 96 106" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <ellipse cx="80" cy="30" rx="26" ry="12" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+      </svg>`
+    },
+    {
+      en: "Touch your ears!",
+      id: "Sentuh telingamu!",
+      tip: "Gerakan: Sentuh daun telinga kiri dan kanan.",
+      bg: "#e0f2fe",
+      svg: `<svg viewBox="0 0 160 160">
+        <circle cx="26" cy="84" r="15" fill="#fcd34d" stroke="#d97706" stroke-width="3.5"/>
+        <circle cx="134" cy="84" r="15" fill="#fcd34d" stroke="#d97706" stroke-width="3.5"/>
+        <circle cx="80" cy="84" r="46" fill="#fde68a" stroke="#f59e0b" stroke-width="4"/>
+        <circle cx="62" cy="78" r="5" fill="#0f172a"/>
+        <circle cx="98" cy="78" r="5" fill="#0f172a"/>
+        <path d="M65 102 Q80 114 95 102" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      en: "Wave your hands!",
+      id: "Lambaikan tanganmu!",
+      tip: "Gerakan: Lambaikan tangan ke kiri dan ke kanan.",
+      bg: "#f3e8ff",
+      svg: `<svg viewBox="0 0 160 160">
+        <circle cx="76" cy="80" r="46" fill="#fde68a" stroke="#f59e0b" stroke-width="4"/>
+        <circle cx="58" cy="74" r="5" fill="#0f172a"/>
+        <circle cx="94" cy="74" r="5" fill="#0f172a"/>
+        <path d="M62 98 Q76 110 90 98" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M120 48 Q138 30 134 14" stroke="#0ea5e9" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <path d="M130 60 Q148 48 146 30" stroke="#8b5cf6" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      en: "Blink your eyes!",
+      id: "Kedipkan matamu!",
+      tip: "Gerakan: Kedipkan mata beberapa kali.",
+      bg: "#ffe4e6",
+      svg: `<svg viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r="56" fill="#fde68a" stroke="#f59e0b" stroke-width="4"/>
+        <circle cx="60" cy="70" r="8" fill="#0f172a"/>
+        <circle cx="58" cy="68" r="3" fill="#fff"/>
+        <path d="M88 70 Q100 80 112 70" stroke="#0f172a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        <path d="M62 104 Q80 116 98 104" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      en: "Point to your head!",
+      id: "Tunjuk kepalamu!",
+      tip: "Gerakan: Tunjuk bagian kepala dengan jari.",
+      bg: "#fef3c7",
+      svg: `<svg viewBox="0 0 160 160">
+        <circle cx="80" cy="84" r="48" fill="#fde68a" stroke="#f59e0b" stroke-width="4"/>
+        <circle cx="64" cy="80" r="5" fill="#0f172a"/>
+        <circle cx="96" cy="80" r="5" fill="#0f172a"/>
+        <path d="M66 102 Q80 112 94 102" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M122 46 L94 34" stroke="#ec4899" stroke-width="9" stroke-linecap="round"/>
+      </svg>`
+    },
+    {
+      en: "Show me your hands!",
+      id: "Tunjukkan tanganmu!",
+      tip: "Gerakan: Hadapkan kedua telapak tangan ke depan.",
+      bg: "#e0f2fe",
+      svg: `<svg viewBox="0 0 160 160">
+        <rect x="38" y="42" width="34" height="72" rx="16" fill="#fde68a" stroke="#d97706" stroke-width="3.5"/>
+        <rect x="88" y="42" width="34" height="72" rx="16" fill="#fcd34d" stroke="#d97706" stroke-width="3.5"/>
+        <line x1="55" y1="54" x2="55" y2="86" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+        <line x1="105" y1="54" x2="105" y2="86" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+      </svg>`
+    }
+  ];
+
+  let activeIdx = 0;
+
+  function renderSpotlight() {
+    const c = cards[activeIdx];
+    document.getElementById('card-counter').textContent = `Kartu ${activeIdx + 1} dari ${cards.length}`;
+    const art = document.getElementById('spot-art');
+    art.style.background = c.bg;
+    art.innerHTML = c.svg;
+    document.getElementById('spot-en').textContent = c.en;
+    document.getElementById('spot-id').textContent = c.id;
+    document.getElementById('spot-tip').textContent = c.tip;
+
+    document.querySelectorAll('.mini-card').forEach((m, i) => {
+      m.classList.toggle('selected', i === activeIdx);
+    });
+  }
+
+  function speakActiveCard() {
+    const art = document.getElementById('spot-art');
+    art.classList.add('bounce');
+    setTimeout(() => art.classList.remove('bounce'), 450);
+    speak(cards[activeIdx].en);
+  }
+
+  function nextCard() {
+    activeIdx = (activeIdx + 1) % cards.length;
+    renderSpotlight();
+    speak(cards[activeIdx].en);
+  }
+
+  function prevCard() {
+    activeIdx = (activeIdx - 1 + cards.length) % cards.length;
+    renderSpotlight();
+    speak(cards[activeIdx].en);
+  }
+
+  function randomCard() {
+    activeIdx = Math.floor(Math.random() * cards.length);
+    renderSpotlight();
+    speak(cards[activeIdx].en);
+  }
+
+  function setLayout(mode) {
+    const spot = document.getElementById('spotlight-zone');
+    const gal = document.getElementById('gallery-zone');
+    if (mode === 'spotlight') {
+      spot.style.display = 'block';
+      gal.style.display = 'none';
+    } else if (mode === 'gallery') {
+      spot.style.display = 'none';
+      gal.style.display = 'block';
+    } else {
+      spot.style.display = 'block';
+      gal.style.display = 'block';
+    }
+  }
+
+  // Render Galeri 12 Kartu
+  const galGrid = document.getElementById('gallery-grid');
+  cards.forEach((c, idx) => {
+    const div = document.createElement('div');
+    div.className = 'mini-card' + (idx === 0 ? ' selected' : '');
+    div.innerHTML = `
+      <div class="mini-art" style="background:${c.bg}">${c.svg}</div>
+      <div class="mini-en">${c.en}</div>
+      <div class="mini-id">${c.id}</div>
+    `;
+    div.onclick = () => {
+      activeIdx = idx;
+      renderSpotlight();
+      speak(c.en);
+    };
+    galGrid.appendChild(div);
+  });
+
+  // Simon Says
+  let simonNow = "Simon says, touch your nose!";
+  function rollSimon() {
+    const item = cards[Math.floor(Math.random() * cards.length)];
+    const hasSimon = Math.random() > 0.35;
+    const tag = document.getElementById('simon-tag');
+    const enEl = document.getElementById('simon-en');
+    const idEl = document.getElementById('simon-id');
+
+    if (hasSimon) {
+      const lowEn = item.en.charAt(0).toLowerCase() + item.en.slice(1);
+      const lowId = item.id.charAt(0).toLowerCase() + item.id.slice(1);
+      simonNow = `Simon says, ${lowEn}`;
+      tag.style.color = '#15803d';
+      tag.textContent = '✅ ADA "SIMON SAYS" — LAKUKAN GERAKAN!';
+      enEl.textContent = simonNow;
+      idEl.textContent = `Artinya: Simon berkata, ${lowId}`;
+    } else {
+      simonNow = item.en;
+      tag.style.color = '#b91c1c';
+      tag.textContent = '🛑 TANPA "SIMON SAYS" — DIAM SEPERTI PATUNG!';
+      enEl.textContent = simonNow;
+      idEl.textContent = `Artinya: ${item.id} (Jangan bergerak!)`;
+    }
+    speak(simonNow);
+  }
+
+  // Pair Builder
+  function makePair() {
+    const [vEn, vId] = document.getElementById('b-verb').value.split('|');
+    const [bEn, bId] = document.getElementById('b-body').value.split('|');
+    document.getElementById('pair-res').textContent =
+      `Kalimat: "${vEn} your ${bEn}." — Artinya: "${vId} ${bId}."`;
+  }
+  function speakPair() {
+    const [vEn] = document.getElementById('b-verb').value.split('|');
+    const [bEn] = document.getElementById('b-body').value.split('|');
+    speak(`${vEn} your ${bEn}!`);
+  }
+
+  // LKPD Match Game (5 Pasangan Acak)
+  let pickedLeftKey = null;
+  let matchedCount = 0;
+
+  function setupMatchGame() {
+    pickedLeftKey = null;
+    matchedCount = 0;
+    document.getElementById('match-feedback').textContent = 'Pasangan cocok: 0 / 5';
+
+    const indices = [...cards.keys()].sort(() => Math.random() - 0.5).slice(0, 5);
+    const leftItems = [...indices].sort(() => Math.random() - 0.5);
+    const rightItems = [...indices].sort(() => Math.random() - 0.5);
+
+    const leftEl = document.getElementById('match-left');
+    const rightEl = document.getElementById('match-right');
+    leftEl.innerHTML = '';
+    rightEl.innerHTML = '';
+
+    leftItems.forEach((idx, i) => {
+      const c = cards[idx];
+      const btn = document.createElement('div');
+      btn.className = 'match-item';
+      btn.dataset.key = String(idx);
+      btn.innerHTML = `<span>${i + 1}.</span><span>${c.en}</span>`;
+      btn.onclick = () => {
+        if (btn.classList.contains('matched')) return;
+        document.querySelectorAll('#match-left .match-item').forEach(x => x.classList.remove('active-pick'));
+        btn.classList.add('active-pick');
+        pickedLeftKey = String(idx);
+        speak(c.en);
+      };
+      leftEl.appendChild(btn);
+    });
+
+    rightItems.forEach(idx => {
+      const c = cards[idx];
+      const btn = document.createElement('div');
+      btn.className = 'match-item';
+      btn.dataset.key = String(idx);
+      btn.innerHTML = `
+        <div class="match-thumb" style="background:${c.bg}">${c.svg}</div>
+        <div>
+          <div>${c.id}</div>
+          <small style="color:#64748b">${c.tip}</small>
+        </div>
+      `;
+      btn.onclick = () => {
+        if (btn.classList.contains('matched')) return;
+        if (!pickedLeftKey) {
+          document.getElementById('match-feedback').textContent = '👆 Pilih instruksi bahasa Inggris di sebelah kiri dulu!';
+          return;
+        }
+        const leftBtn = document.querySelector(`#match-left .match-item[data-key="${pickedLeftKey}"]`);
+        if (pickedLeftKey === String(idx)) {
+          btn.classList.add('matched');
+          if (leftBtn) {
+            leftBtn.classList.remove('active-pick');
+            leftBtn.classList.add('matched');
+          }
+          pickedLeftKey = null;
+          matchedCount++;
+          document.getElementById('match-feedback').textContent =
+            matchedCount === 5
+              ? '🎉 Hebat! Semua 5 pasangan cocok!'
+              : `Pasangan cocok: ${matchedCount} / 5`;
+        } else {
+          btn.classList.add('wrong-flash');
+          setTimeout(() => btn.classList.remove('wrong-flash'), 450);
+          document.getElementById('match-feedback').textContent = '❌ Belum cocok, coba pasangan lain!';
+        }
+      };
+      rightEl.appendChild(btn);
+    });
+  }
+
+  function speakSelectedMatch() {
+    if (pickedLeftKey !== null && cards[Number(pickedLeftKey)]) {
+      speak(cards[Number(pickedLeftKey)].en);
+    } else {
+      speak(cards[0].en);
+    }
+  }
+
+  // Refleksi
+  const refList = [
+    { en: "Touch your ...", id: "Sentuh ... -mu" },
+    { en: "Open your ...", id: "Buka ... -mu" },
+    { en: "Close your ...", id: "Tutup ... -mu" },
+    { en: "Raise your ...", id: "Angkat ... -mu" },
+    { en: "Clap your ...", id: "Tepukkan ... -mu" },
+    { en: "Stamp your ...", id: "Hentakkan ... -mu" }
+  ];
+  const refTbody = document.getElementById('ref-tbody');
+  refList.forEach((r, idx) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><strong>"${r.en}"</strong><br><small style="color:#64748b">${r.id}</small></td>
+      <td class="c"><input type="radio" name="r-${idx}"></td>
+      <td class="c"><input type="radio" name="r-${idx}"></td>
+      <td class="c"><input type="radio" name="r-${idx}"></td>
+    `;
+    refTbody.appendChild(tr);
+  });
+
+  function openView(id, btn) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function speak(text) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = 0.88;
+      window.speechSynthesis.speak(u);
+    }
+  }
+
+  renderSpotlight();
+  setupMatchGame();
+</script>
+
+</body>
+</html>
